@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine?</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+    <div id="emojiContainer"></div>
+    <div id="textPopContainer"></div>
+
+
+<body>
+
+<!-- Act 2 Flowers (BACKGROUND ELEMENTS) -->
+<img src="images/flower1.png" class="flower tl hidden" alt="">
+<img src="images/flower1.png" class="flower br hidden" alt="">
+<img src="images/flower2.png" class="flower tr hidden" alt="">
+<img src="images/flower2.png" class="flower bl hidden" alt="">
+
+<div id="app">
+
+  <h1 id="question">Will you be my Valentine?</h1>
+
+  <p id="transition" class="hidden">🌸 Act 2: Round 2 begins! 🌸</p>
+
+  <audio id="bgMusic" src="music/love.mp3" loop></audio>
+
+  <div id="videoScreen" class="hidden">
+
+    <div id="videoLayout">
+      <video id="player" controls></video>
+      <img id="sideImage" src="images/side.png" alt="side image">
+    </div>
+
+    <button id="nextClip">Next</button>
+  </div>
+
+  <div id="buttons">
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+  </div>
+
+  <p id="message"></p>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+/* =====================
+   GLOBAL RESET
+   ===================== */
+
+* {
+  box-sizing: border-box;
+}
+
+/* =====================
+   PAGE LAYOUT
+   ===================== */
+
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: Arial, sans-serif;
+  background: #ffe6eb;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  overflow: hidden; /* prevents weird scroll with fixed elements */
+}
+
+#app {
+  text-align: center;
+  width: 100%;
+  max-width: 600px;
+  position: relative;
+  z-index: 2; /* sits above background but below flowers */
+}
+
+/* =====================
+   TEXT
+   ===================== */
+
+h1 {
+  font-size: 42px;
+  margin-bottom: 30px;
+}
+
+#message {
+  margin-top: 20px;
+  font-size: 18px;
+}
+
+#transition {
+  font-size: 24px;
+  margin-top: 20px;
+  color: #ff5c8a;
+}
+
+/* =====================
+   BUTTONS
+   ===================== */
+
+button {
+  font-size: 22px;
+  padding: 12px 28px;
+  margin: 10px;
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+}
+
+#yesBtn {
+  background: #ff5c8a;
+  color: white;
+}
+
+#noBtn {
+  background: #ccc;
+}
+
+/* =====================
+   VIDEO SECTION
+   ===================== */
+
+#videoScreen {
+  background: #ddd;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+video {
+  width: 100%;
+  max-height: 300px;
+  margin-bottom: 15px;
+}
+
+#videoLayout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+#sideImage {
+  width: 150px;
+  height: auto;
+}
+
+/* =====================
+   FLOWERS (ACT 2)
+   ===================== */
+
+.flower {
+  position: fixed;
+  width: 140px;
+  pointer-events: none;
+  opacity: 0.9;
+  z-index: 10; /* ALWAYS above everything */
+}
+
+/* corners */
+.tl { top: 20px; left: 20px; }
+.tr { top: 20px; right: 20px; }
+.bl { bottom: 20px; left: 20px; }
+.br { bottom: 20px; right: 20px; }
+
+/* =====================
+   UTILITIES
+   ===================== */
+
+.hidden {
+  display: none;
+}
+
+#emojiContainer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.floating-emoji {
+  position: absolute;
+  font-size: 28px;
+  animation: floatUp 3s linear forwards;
+  opacity: 0.9;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-120vh);
+    opacity: 0;
+  }
+}
+#textPopContainer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 21;
+}
+
+.text-pop {
+  position: absolute;
+  font-size: 18px;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 6px 12px;
+  border-radius: 12px;
+  color: #ff5c8a;
+  animation: popFade 2.5s ease forwards;
+  white-space: nowrap;
+}
+
+@keyframes popFade {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  20% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
